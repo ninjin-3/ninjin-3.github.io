@@ -2,12 +2,332 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>私のサイト</title>
-  <style>body{font-family:system-ui, sans-serif; margin:2rem;}</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>新井千尋 | 個人紹介ページ</title>
+  <meta name="description" content="新井千尋（Chihiro Arai）の個人紹介ページ。プロフィール、スキル、制作物、タイムライン、連絡先。" />
+  <meta property="og:title" content="新井千尋 | 個人紹介ページ" />
+  <meta property="og:description" content="プロフィール、スキル、制作物、タイムライン、連絡先" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🌱</text></svg>">
+  <style>
+    :root{
+      --bg: #0b1020; --fg:#e7ebf5; --muted:#a1a8b8; --card:#121a35; --line:#2a3357; --acc:#7aa2ff; --acc2:#5eead4; --warn:#f59e0b;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    @media (prefers-color-scheme: light){
+      :root{ --bg:#f7f8fb; --fg:#0f172a; --muted:#667085; --card:#ffffff; --line:#e5e7eb; --acc:#2563eb; --acc2:#14b8a6; }
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;}
+    a{color:var(--acc);text-decoration:none}
+    a:hover{text-decoration:underline}
+    img{max-width:100%;display:block}
+    .container{max-width:1100px;margin:0 auto;padding:0 24px}
+    header{position:sticky;top:0;backdrop-filter:saturate(1.2) blur(10px);background:color-mix(in oklab, var(--bg) 85%, transparent);border-bottom:1px solid color-mix(in oklab, var(--fg) 12%, transparent);z-index:50}
+    nav{display:flex;gap:18px;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700}
+    .brand .dot{width:10px;height:10px;border-radius:999px;background:var(--acc)}
+    .links{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+    .links a{padding:8px 10px;border-radius:10px}
+    .links a:hover{background:color-mix(in oklab, var(--fg) 10%, transparent);text-decoration:none}
+    .theme-btn{border:1px solid color-mix(in oklab, var(--fg) 20%, transparent);background:transparent;border-radius:10px;padding:6px 10px;cursor:pointer;color:inherit}
+
+    .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding:56px 0}
+    .card{background:var(--card);border:1px solid color-mix(in oklab, var(--fg) 10%, transparent);border-radius:18px;box-shadow:var(--shadow)}
+    .hero .intro{padding:28px}
+    .title{font-size:clamp(28px,4.2vw,46px);line-height:1.2;margin:0 0 10px}
+    .subtitle{color:var(--muted);margin:0 0 18px}
+    .badges{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+    .badge{font-size:12px;padding:6px 10px;border-radius:999px;background:color-mix(in oklab, var(--acc) 16%, transparent);border:1px solid color-mix(in oklab, var(--acc) 35%, transparent)}
+    .cta{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;font-weight:600;border:1px solid color-mix(in oklab, var(--acc) 40%, transparent);background:color-mix(in oklab, var(--acc) 20%, transparent)}
+    .btn.secondary{background:transparent;border-color:color-mix(in oklab, var(--fg) 16%, transparent)}
+
+    .photo{aspect-ratio:1/1;border-radius:18px;overflow:hidden;border:1px solid color-mix(in oklab, var(--fg) 10%, transparent)}
+    .photo > div{width:100%;height:100%;display:grid;place-items:center;background:repeating-conic-gradient(from 0deg, color-mix(in oklab, var(--acc) 30%, transparent) 0 25deg, transparent 25deg 50deg)}
+    .photo span{display:inline-block;background:var(--card);padding:10px 14px;border-radius:12px;border:1px solid color-mix(in oklab, var(--fg) 10%, transparent)}
+
+    section{padding:24px 0}
+    h2{font-size:clamp(22px,3.2vw,30px);margin:0 0 12px}
+
+    .grid{display:grid;gap:16px}
+    .skills{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .skill{padding:16px}
+    .skill h3{margin:0 0 8px;font-size:16px}
+    .bar{height:10px;border-radius:10px;background:color-mix(in oklab, var(--fg) 10%, transparent);overflow:hidden}
+    .bar > i{display:block;height:100%;background:linear-gradient(90deg, var(--acc), var(--acc2))}
+
+    .projects{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+    .project{display:flex;flex-direction:column;overflow:hidden}
+    .project .thumb{height:140px;background:linear-gradient(135deg, color-mix(in oklab, var(--acc) 30%, transparent), color-mix(in oklab, var(--acc2) 30%, transparent))}
+    .project .body{padding:14px}
+
+    .timeline{position:relative;padding-left:18px}
+    .timeline:before{content:"";position:absolute;left:6px;top:0;bottom:0;width:2px;background:var(--line)}
+    .item{position:relative;margin:14px 0;padding-left:8px}
+    .item:before{content:"";position:absolute;left:-12px;top:8px;width:10px;height:10px;border-radius:99px;background:var(--acc)}
+
+    .contact{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .contact .card{padding:16px}
+    .field{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+    .input, textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid color-mix(in oklab, var(--fg) 18%, transparent);background:transparent;color:inherit}
+    textarea{min-height:120px;resize:vertical}
+
+    footer{padding:24px 0;text-align:center;color:var(--muted);border-top:1px solid var(--line)}
+    .icons{display:flex;gap:10px;flex-wrap:wrap}
+    .icon-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;border:1px solid color-mix(in oklab, var(--fg) 16%, transparent)}
+    .icon-btn svg{width:18px;height:18px}
+
+    [data-reveal]{opacity:0;transform:translateY(8px);transition:opacity .5s ease, transform .5s ease}
+    [data-reveal].show{opacity:1;transform:none}
+
+    @media (max-width:900px){ .hero{grid-template-columns:1fr} .contact{grid-template-columns:1fr} }
+  </style>
 </head>
 <body>
-  <h1>こんにちは！</h1>
-  <p>GitHub Pages で公開中。</p>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand"><span class="dot"></span> <span>Chihiro Arai</span></div>
+        <div class="links">
+          <a href="#about">自己紹介</a>
+          <a href="#skills">スキル</a>
+          <a href="#projects">制作物</a>
+          <a href="#timeline">これまで</a>
+          <a href="#contact">連絡</a>
+          <button class="theme-btn" id="themeBtn" aria-label="テーマ切替">🌓</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="intro card" data-reveal>
+        <h1 class="title">新井 千尋<span style="font-weight:400"> / Chihiro Arai</span></h1>
+        <p class="subtitle">Java を中心に学ぶ見習いエンジニア。日本語・中国語・英語でのコミュニケーションが得意。シンプルで温かみのあるプロダクトづくりが好きです。</p>
+        <div class="badges">
+          <span class="badge">Java / Spring</span>
+          <span class="badge">HTML/CSS/JS</span>
+          <span class="badge">GitHub Pages</span>
+          <span class="badge">日本 / 台湾の生活経験</span>
+        </div>
+        <div class="cta">
+          <a class="btn" href="#projects">制作物を見る</a>
+          <a class="btn secondary" href="#contact">連絡する</a>
+          <a class="btn secondary" href="#" id="dlResume">履歴書（PDF）</a>
+        </div>
+      </div>
+      <div class="photo card" aria-label="プロフィール写真" data-reveal>
+        <div>
+          <span>ここに写真を入れてね（<code>&lt;img src="/me.jpg" alt="Chihiro" /&gt;</code>）</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" data-reveal>
+      <h2>自己紹介</h2>
+      <p>
+        家電量販店での接客経験を活かしつつ、オンザジョブトレーニングでエンジニアスキルを磨いています。
+        Web セキュリティや堅牢な設計に関心があり、学習メモや小さなツールを公開していく予定です。
+      </p>
+    </section>
+
+    <section id="skills" data-reveal>
+      <h2>スキル</h2>
+      <div class="grid skills">
+        <div class="card skill">
+          <h3>Backend</h3>
+          <p>Java / Spring Boot（学習中） / JDBC / JPA / REST の基礎</p>
+          <div class="bar" aria-label="Backend skill level"><i style="width:65%"></i></div>
+        </div>
+        <div class="card skill">
+          <h3>Frontend</h3>
+          <p>HTML / CSS / JavaScript、Vite/React の基礎、アクセシビリティ志向</p>
+          <div class="bar" aria-label="Frontend skill level"><i style="width:60%"></i></div>
+        </div>
+        <div class="card skill">
+          <h3>Dev / Tools</h3>
+          <p>Git / GitHub / GitHub Actions、Linux 基本操作、VS Code、Eclipse</p>
+          <div class="bar" aria-label="Dev/Tools skill level"><i style="width:55%"></i></div>
+        </div>
+        <div class="card skill">
+          <h3>Languages</h3>
+          <p>日本語 / 中文（臺灣腔を練習中） / English（日常会話）</p>
+          <div class="bar" aria-label="Languages level"><i style="width:80%"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" data-reveal>
+      <h2>制作物</h2>
+      <div class="grid projects">
+        <article class="card project">
+          <div class="thumb" role="img" aria-label="SC4 管理ツールのイメージ"></div>
+          <div class="body">
+            <h3>SC4（学習用管理アプリ）</h3>
+            <p>Java MVC、セッション管理やCSRF対策を取り入れた学習プロジェクト。徐々に機能拡張中。</p>
+            <p><a href="#" aria-disabled="true">（リポジトリ準備中）</a></p>
+          </div>
+        </article>
+        <article class="card project">
+          <div class="thumb" role="img" aria-label="GitHub Pages 個人サイト"></div>
+          <div class="body">
+            <h3>このサイト</h3>
+            <p>純粋な HTML/CSS/JS でデザイン。1ファイル構成で軽量＆高速表示。</p>
+            <p><a href="#">ソースを見る</a></p>
+          </div>
+        </article>
+        <article class="card project">
+          <div class="thumb" role="img" aria-label="小さなユーティリティ"></div>
+          <div class="body">
+            <h3>Utility Tools</h3>
+            <p>日常で使う小さなスクリプトやメモ。随時追加予定。</p>
+            <p><a href="#" aria-disabled="true">（リンク準備中）</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="timeline" data-reveal>
+      <h2>これまで</h2>
+      <div class="timeline">
+        <div class="item"><strong>2025</strong> — エンジニア学習を本格化。GitHub で学習ログを公開開始。</div>
+        <div class="item"><strong>2021–2024</strong> — 台湾での生活を通じて中国語を習得、国際的な視点を獲得。</div>
+        <div class="item"><strong>〜2020</strong> — 接客販売の経験を積み、課題発見とヒアリング力を強化。</div>
+      </div>
+    </section>
+
+    <section id="contact" data-reveal>
+      <h2>連絡</h2>
+      <div class="contact">
+        <form class="card" id="contactForm" aria-label="問い合わせフォーム">
+          <div class="field">
+            <label for="name">お名前</label>
+            <input id="name" class="input" name="name" placeholder="例）新井 千尋" required />
+          </div>
+          <div class="field">
+            <label for="email">メール</label>
+            <input id="email" class="input" type="email" name="email" placeholder="you@example.com" required />
+          </div>
+          <div class="field">
+            <label for="msg">メッセージ</label>
+            <textarea id="msg" name="message" placeholder="ご用件をどうぞ" required></textarea>
+          </div>
+          <button class="btn" type="submit">メールで送る</button>
+          <p id="formNote" class="subtitle" aria-live="polite" style="margin-top:8px"></p>
+        </form>
+        <div class="card" style="display:flex;flex-direction:column;gap:12px;justify-content:center">
+          <p>お仕事やコラボのご相談は、以下からどうぞ。</p>
+          <div class="icons">
+            <a class="icon-btn" href="mailto:your.name@example.com" aria-label="メール">
+              ✉️ <span>メール</span>
+            </a>
+            <a class="icon-btn" href="https://github.com/username" target="_blank" rel="noopener" aria-label="GitHub">
+              🐙 <span>GitHub</span>
+            </a>
+            <a class="icon-btn" href="https://x.com/your_handle" target="_blank" rel="noopener" aria-label="X/Twitter">
+              𝕏 <span>X</span>
+            </a>
+            <button class="icon-btn" id="copyMail" type="button">📋 メールをコピー</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="y"></span> Chihiro Arai. Built with ❤️ on GitHub Pages.
+    </div>
+  </footer>
+
+  <script>
+    // 年表示
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // スムーズスクロール
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+      });
+    });
+
+    // Reveal on scroll（IntersectionObserver）
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(ent=>{ if(ent.isIntersecting){ ent.target.classList.add('show'); io.unobserve(ent.target);} });
+    }, {threshold: .15});
+    document.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el));
+
+    // テーマ切替（localStorage保持）
+    const btn = document.getElementById('themeBtn');
+    const applyTheme = (mode)=>{
+      if(mode==='light') document.documentElement.style.setProperty('color-scheme','light');
+      else document.documentElement.style.setProperty('color-scheme','dark');
+      localStorage.setItem('theme', mode);
+    }
+    btn.addEventListener('click', ()=>{
+      const cur = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      applyTheme(cur==='light' ? 'dark' : 'light');
+    });
+    // 初期反映
+    const initTheme = localStorage.getItem('theme');
+    if(initTheme) applyTheme(initTheme);
+
+    // 履歴書ダミーPDFを生成してダウンロード（実運用では差し替え）
+    document.getElementById('dlResume').addEventListener('click', (e)=>{
+      e.preventDefault();
+      const blob = new Blob([
+        `%PDF-1.4
+%ダミーPDF
+1 0 obj<<>>endobj
+trailer<<>>
+%%EOF`
+      ], {type:'application/pdf'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'Chihiro_Arai_Resume.pdf'; a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // メールコピー
+    document.getElementById('copyMail').addEventListener('click', async ()=>{
+      const mail = 'your.name@example.com';
+      try{ await navigator.clipboard.writeText(mail); alert('メールアドレスをコピーしました: '+mail); }
+      catch{ prompt('コピーできない環境です。手動でコピーしてください。', mail); }
+    });
+
+    // 問い合わせフォーム（mailtoで組み立て）
+    document.getElementById('contactForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('msg').value.trim();
+      const note = document.getElementById('formNote');
+      if(!name || !email || !msg){ note.textContent = '未入力の項目があります。'; return; }
+      const subject = encodeURIComponent(`[Portfolio] お問い合わせ from ${name}`);
+      const body = encodeURIComponent(`From: ${name} <${email}>
+
+${msg}`);
+      window.location.href = `mailto:your.name@example.com?subject=${subject}&body=${body}`;
+      note.textContent = 'メールクライアントが開きます。送信前に内容をご確認ください。';
+    });
+  </script>
+
+  <!-- 構造化データ（任意） -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Chihiro Arai",
+    "url": "https://username.github.io/",
+    "sameAs": ["https://github.com/username", "https://x.com/your_handle"],
+    "knowsAbout": ["Java", "Spring", "HTML", "CSS", "JavaScript"],
+    "jobTitle": "Software Engineer (trainee)",
+    "description": "Java を中心に学ぶ見習いエンジニア"
+  }
+  </script>
 </body>
 </html>
